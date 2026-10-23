@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="CV_styl_1.xsl" type="text/xsl"?>
+
+<cv>
+  <me
+    first-name="Krystian "
+    last-name="Pogorzelski"
+    email="krystian.pogorzelski@poczta.onet.pl"
+    telephone="508 877 773"
+    linkedin="Krystian Pogorzelski"
+    github="https://github.com/KrystianPog"
+    address="Wrocław, Polska">
+  </me>
+
+  <about>
+    <programing>
+      Jestem studentem Politechniki Wrocławskiej, który poszerza swoją wiedzę w zakresie analizy danych
+      oraz programowania. Na studiach stosuje nowo poznane narzędzia w ramach raportów czy sprawozdań.
+      Chętnie uczę się nowych technologii jak i szybko odnajduje się w nowym zespole.
+    </programing>
+    <anthropology>
+      Jestem absolwentem Uniwersytetu Wrocławskiego. Posiadam tytuł magistra biologii ze specjalizacją biologia człowieka.
+      Obecnie poszerzam swoje kompetencje poprzez studia podyplomowe "Antropologia sądowa w praktyce"
+      na Uniwersytecie Jagiellońskim w Krakowie. Łatwo odnajduję się w pracy w zespole, szybko przyswajam
+      nowe zagadnienia i chętnie uczę się nowych rzeczy.
+    </anthropology>
+  </about>
+
+  <studies>
+    <programing>
+      <PWR
+        where="Politechnika Wrocławska"
+        time="Październik 2021 - obecnie"
+        what="Matematyka Stosowana">
+      </PWR>
+      <HS
+        where="Zespół Szkół Ponadpodstawowych im. Adama Mickiewicza w Lubaniu"
+        time="Wrzesień 2018 - Kwiecień 2021"
+        what="Profil matematyczno-fizyczny">
+      </HS>
+    </programing>
+    <anthropology>
+      <UJ
+        where="Uniwersytet Jagielloński"
+        time="Październik 2024 - obecnie "
+        what="Antropologia sądowa w praktyce">
+      </UJ>
+      <UW_MSc
+        where="Uniwersytet Wrocławski"
+        time="Październik 2022 - wrzesień 2024 "
+        what="Biologia sp. biologia człowieka">
+      </UW_MSc>
+      <UW_B
+        where="Uniwersytet Wrocławski"
+        time="Październik 2019 - czerwiec 2022"
+        what="Biologia człowieka">
+      </UW_B>
+    </anthropology>
+  </studies>
+
+  <skills>
+    <programing
+      languages="Język ojczysty - Polski, Angielski C1, Niemiecki B2."
+      programing="Python, Julia, C++, LATEX."
+      databases="Mysql, sqlite, MariaDB."
+      other="MSExel, Git, Praca w zespole, Chęć nauki nowych narzędzi, Analityczne myślenie.">
+    </programing>
+    <anthropology
+      languages="Język ojczysty - Polski, Angielski C1, Niemiecki B2."
+      other="Obsługa MS Office, Praca w zespole, Chęć nauki nowych narzędzi, Analityczne myślenie.">
+    </anthropology>
+  </skills>
+
+  <achivements>
+    <programing>
+      <first
+        what="Współzałożenie oraz prowadzenie Koła Naukowego Matematyki Przemysłowej"
+        time="Listopad 2023 - obecnie">
+      </first>
+      <second
+        what='Udział w konkursie "The Mathematical Contest in Modeling"'
+        time="2023">
+      </second>
+    </programing>
+    <anthropology>
+      <first
+        what='Studenckie Koło Naukowe Antropologów "Kostka"'
+        time="Pażdziernik 2022 - Czerwiec 2024">
+      </first>
+      <second
+        what='Prace wykopaliskowe w Katedrze Podwyższenia Krzyża Pańskiego w Opolu'
+        time="Grudzień 2022">
+      </second>
+      <third
+        what='Szkolenie "Kryminalistyka" przeprowadzone przez Ekspertów Laboratorium
+                         Kryminalistycznego Komendy Wojewódzkiej Policji we Wrocławiu'
+        time="Maj 2022 - Czerwiec 2022">
+      </third>
+    </anthropology>
+  </achivements>
+
+  <intrests>
+    Speedcubing, programowanie, podróżowanie.
+  </intrests>
+
+  <rodo>
+    Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji zgodnie z ustawą z dnia 10
+    maja 2018 roku o ochronie danych osobowych (Dz. Ustaw z 2018, poz. 1000) oraz zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady
+    (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie
+    swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (RODO).
+  </rodo>
+</cv>

@@ -1,0 +1,577 @@
+% Template for PLoS
+% Version 3.5 March 2018
+%
+% % % % % % % % % % % % % % % % % % % % % %
+%
+% -- IMPORTANT NOTE
+%
+% This template contains comments intended 
+% to minimize problems and delays during our production 
+% process. Please follow the template instructions
+% whenever possible.
+%
+% % % % % % % % % % % % % % % % % % % % % % % 
+%
+% Once your paper is accepted for publication, 
+% PLEASE REMOVE ALL TRACKED CHANGES in this file 
+% and leave only the final text of your manuscript. 
+% PLOS recommends the use of latexdiff to track changes during review, as this will help to maintain a clean tex file.
+% Visit https://www.ctan.org/pkg/latexdiff?lang=en for info or contact us at latex@plos.org.
+%
+%
+% There are no restrictions on package use within the LaTeX files except that 
+% no packages listed in the template may be deleted.
+%
+% Please do not include colors or graphics in the text.
+%
+% The manuscript LaTeX source should be contained within a single file (do not use \input, \externaldocument, or similar commands).
+%
+% % % % % % % % % % % % % % % % % % % % % % %
+%
+% -- FIGURES AND TABLES
+%
+% Please include tables/figure captions directly after the paragraph where they are first cited in the text.
+%
+% DO NOT INCLUDE GRAPHICS IN YOUR MANUSCRIPT
+% - Figures should be uploaded separately from your manuscript file. 
+% - Figures generated using LaTeX should be extracted and removed from the PDF before submission. 
+% - Figures containing multiple panels/subfigures must be combined into one image file before submission.
+% For figure citations, please use "Fig" instead of "Figure".
+% See http://journals.plos.org/plosone/s/figures for PLOS figure guidelines.
+%
+% Tables should be cell-based and may not contain:
+% - spacing/line breaks within cells to alter layout or alignment
+% - do not nest tabular environments (no tabular environments within tabular environments)
+% - no graphics or colored text (cell background color/shading OK)
+% See http://journals.plos.org/plosone/s/tables for table guidelines.
+%
+% For tables that exceed the width of the text column, use the adjustwidth environment as illustrated in the example table in text below.
+%
+% % % % % % % % % % % % % % % % % % % % % % % %
+%
+% -- EQUATIONS, MATH SYMBOLS, SUBSCRIPTS, AND SUPERSCRIPTS
+%
+% IMPORTANT
+% Below are a few tips to help format your equations and other special characters according to our specifications. For more tips to help reduce the possibility of formatting errors during conversion, please see our LaTeX guidelines at http://journals.plos.org/plosone/s/latex
+%
+% For inline equations, please be sure to include all portions of an equation in the math environment.  For example, x$^2$ is incorrect; this should be formatted as $x^2$ (or $\mathrm{x}^2$ if the romanized font is desired).
+%
+% Do not include text that is not math in the math environment. For example, CO2 should be written as CO\textsubscript{2} instead of CO$_2$.
+%
+% Please add line breaks to long display equations when possible in order to fit size of the column. 
+%
+% For inline equations, please do not include punctuation (commas, etc) within the math environment unless this is part of the equation.
+%
+% When adding superscript or subscripts outside of brackets/braces, please group using {}.  For example, change "[U(D,E,\gamma)]^2" to "{[U(D,E,\gamma)]}^2". 
+%
+% Do not use \cal for caligraphic font.  Instead, use \mathcal{}
+%
+% % % % % % % % % % % % % % % % % % % % % % % % 
+%
+% Please contact latex@plos.org with any questions.
+%
+% % % % % % % % % % % % % % % % % % % % % % % %
+
+\documentclass[5pt,letterpaper, hidelinks]{article}
+\usepackage[top=0.85in,left=2.75in,footskip=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{enumitem}
+
+% amsmath and amssymb packages, useful for mathematical formulas and symbols
+\usepackage{amsmath,amssymb}
+
+% Use adjustwidth environment to exceed column width (see example table in text)
+\usepackage{changepage}
+
+% Use Unicode characters when possible
+\usepackage[utf8x]{inputenc}
+
+% textcomp package and marvosym package for additional characters
+\usepackage{textcomp,marvosym}
+
+% cite package, to clean up citations in the main text. Do not remove.
+\usepackage{cite}
+
+% Use nameref to cite supporting information files (see Supporting Information section for more info)
+\usepackage{nameref,hyperref}
+
+% line numbers
+\usepackage[right]{lineno}
+
+% ligatures disabled
+\usepackage{microtype}
+\DisableLigatures[f]{encoding = *, family = * }
+
+% color can be used to apply background shading to table cells only
+\usepackage[table]{xcolor}
+
+% array package and thick rules for tables
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks, urlcolor={blue!80!black}, linkcolor={blue!80!black}, citecolor={blue!80!black}}
+\def\figureautorefname{Fig}
+
+% create "+" rule type for thick vertical lines
+\newcolumntype{+}{!{\vrule width 2pt}}
+
+% create \thickcline for thick horizontal lines of variable length
+\newlength\savedwidth
+\newcommand\thickcline[1]{%
+  \noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
+  \cline{#1}%
+  \noalign{\vskip\arrayrulewidth}%
+  \noalign{\global\arrayrulewidth\savedwidth}%
+}
+
+% \thickhline command for thick horizontal lines that span the table
+\newcommand\thickhline{\noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
+\hline
+\noalign{\global\arrayrulewidth\savedwidth}}
+
+
+% Remove comment for double spacing
+%\usepackage{setspace} 
+%\doublespacing
+
+% Text layout
+\raggedright
+\setlength{\parindent}{0.5cm}
+\textwidth 5.25in 
+\textheight 8.75in
+
+% Bold the 'Figure #' in the caption and separate it from the title/caption with a period
+% Captions will be left justified
+\usepackage[aboveskip=1pt,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=off]{caption}
+\renewcommand{\figurename}{Fig}
+
+% Use the PLoS provided BiBTeX style
+\bibliographystyle{plos2015}
+
+% Remove brackets from numbering in List of References
+\makeatletter
+\renewcommand{\@biblabel}[1]{\quad#1.}
+\makeatother
+
+
+% Header and Footer with logo
+\usepackage{lastpage,fancyhdr,graphicx}
+\usepackage{epstopdf}
+\pagestyle{myheadings}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{27.023pt}
+\lhead{\includegraphics[width=2.0in]{logo.png} \\
+\vspace{5px}
+\footrule}
+\rfoot{\thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{\hrule height 0.5px \vspace{2mm}}
+\fancyheadoffset[L]{2.25in}
+\fancyfootoffset[L]{2.25in}
+\lfoot{\today}
+
+%% Include all macros below
+
+\newcommand{\lorem}{{\bf LOREM}}
+\newcommand{\ipsum}{{\bf IPSUM}}
+
+%% END MACROS SECTION
+
+\usepackage{titlesec}
+
+\begin{document}
+\setlist[itemize]{leftmargin=*}
+\setlist[enumerate]{leftmargin=*}
+\titlespacing*{\section}{0px}{6px}{3px}
+
+\vspace*{2px}
+{\fontfamily{phv}\selectfont
+
+% Title must be 250 characters or less.
+\begin{flushleft}
+\footnotesize{RESEARCH ARTICLE}
+\\
+{\LARGE
+{A SURF and SVD-based robust zero- \\ watermarking for medical image integrity} % Please use "sentence case" for title and headings (capitalize only the first word in a title (or heading), the first word in a subtitle (or subheading), and any proper nouns).
+}
+\newline
+% Insert author names, affiliations and corresponding author email (do not include titles, positions, or degrees).
+\\
+\small{\textbf{Rizwan Taj\textsuperscript{1},
+Feng Tao\textsuperscript{1\textsubscript{*}},
+Saima Kanwal\textsuperscript{1}, Ahmad Almogren\textsuperscript{2},
+Ateeq Ur Rehman\textsuperscript{3}}}
+\\
+\bigskip
+\footnotesize{\textbf{1} School of Computer and Communication, Lanzhou University of Technology, Lanzhou, Gansu, China,
+\\
+\textbf{2}  Department of Computer Science, College of Computer and Information Sciences, King Saud University,
+Riyadh, Saudi Arabia,
+\textbf{3} School of Computing, Gachon University, Seongnam, Republic of Korea}
+\\
+\bigskip
+
+% Insert additional author notes using the symbols described below. Insert symbol callouts after author names as necessary.
+% 
+% Remove or comment out the author notes below if they aren't used.
+%
+% Primary Equal Contribution Note
+
+
+% Use the asterisk to denote corresponding authorship and provide email address in note below.
+$^\ast$\href{fengt@lut.edu.cn}{fengt@lut.edu.cn}
+
+\end{flushleft}
+% Please keep the abstract below 300 words
+\section*{Abstract}
+Medical image security is paramount in the digital era but remains a significant challenge.
+This paper introduces an innovative zero-watermarking methodology tailored for medical
+imaging, ensuring robust protection without compromising image quality. We utilize Sped-up Robust features for high-precision feature extraction and singular value decomposition
+(SVD) to embed watermarks into the frequency domain, preserving the original image’s
+integrity. Our methodology uniquely encodes watermarks in a non-intrusive manner,
+leveraging the robustness of the extracted features and the resilience of the SVD approach.
+The embedded watermark is imperceptible, maintaining the diagnostic value of medical
+images. Extensive experiments under various attacks, including Gaussian noise, JPEG
+compression, and geometric distortions, demonstrate the methodology’s superior performance. The results reveal exceptional robustness, with high Normalized Correlation (NC)
+and Peak Signal-to-noise ratio (PSNR) values, outperforming existing techniques. Specifically, under Gaussian noise and rotation attacks, the watermark retrieved from the
+encrypted domain maintained an NC value close to 1.00, signifying near-perfect resilience.
+Even under severe attacks such as 30\% cropping, the methodology exhibited a significantly
+higher NC compared to current state-of-the-art methods.
+
+\vspace{10px}
+\footrule
+\vspace{20px}
+
+% Please keep the Author Summary between 150 and 200 words
+% Use first person. PLOS ONE authors please skip this step. 
+% Author Summary not valid for PLOS ONE submissions.   
+% Use "Eq" instead of "Equation" for equation citations.
+\section*{\textbf{Introduction}}
+In the digital era, the proliferation of multimedia content, especially images and videos, has
+heightened the need for robust digital rights management and content authentication mechanisms. Among various security techniques, digital watermarking has emerged as a pivotal
+method for protecting intellectual property rights, ensuring content authenticity, and verifying
+the integrity of digital media. The security and integrity of medical images have become paramount, especially with the increasing reliance on telemedicine and electronic health records
+(EHRs). Medical images, such as X-rays, MRIs, and CT scans, carry sensitive patient information critical for diagnosis, treatment planning, and long-term patient care. Ensuring the
+authenticity and confidentiality of these images while maintaining their quality is a significant
+challenge. The advent of digital watermarking technologies, particularly zero-watermarking
+techniques, has offered a promising solution to these challenges. Traditional watermarking
+techniques embed information directly into the content, potentially compromising quality.
+In contrast, a novel approach, zero-watermarking, embeds the watermark in the image’s
+feature space rather than alters the pixel values, preserving the original image quality while
+ensuring security and integrity~\cite{bib1, bib2}. One notable approach proposed by Anand, Bedi, and
+Rida~\cite{bib3} integrates watermarking with image fusion and encryption to enhance security and
+integrity in medical imaging applications. This method allows for the secure transmission of
+medical images with embedded patient data across various healthcare systems, ensuring both
+privacy and data integrity. Another significant contribution to the field is Bouarroudj et al.’s
+reversible fragile watermarking technique, which uses the Fourier transform and Fibonacci Q-matrix for medical image authentication~\cite{bib4}. This technique focuses on creating a reversible
+watermarking scheme that enables the authentication of medical images without compromising their quality. It employs the Fourier transform and Fibonacci Q-matrix to embed a fragile
+watermark that can be easily detected and extracted, providing an efficient method for verifying the authenticity and integrity of medical images. Yuan et al. (2024) proposed a robust zero-watermarking algorithm based on discrete wavelet transform, illustrating the push towards
+non-invasive and reversible watermarking techniques~\cite{bib5}. Zhang, Gao, and Yang (2024) developed a custom GAN-based algorithm for robust medical image watermarking, showcasing the
+application of machine learning in enhancing watermarking techniques~\cite{bib6}. The study by Ch,
+Srivastava, and Gadekallu (2024) introduced an ECDSA-based tamper detection system using
+watermarking, underscoring the critical role of watermarking in ensuring data integrity and
+authenticity. These studies represent a fraction of the ongoing research in medical image
+watermarking, reflecting a dynamic field that continuously evolves to meet the demands of
+modern healthcare systems~\cite{bib7}. \\
+A novel geometrically invariant multiple zero-watermarking algorithm for securing color
+medical images was proposed by Hosny and Darwish, outperforming existing methods by providing better robustness against standard attacks. Their algorithm demonstrates the feasibility
+of applying zero-watermarking to color medical images, expanding the applicability of zero-watermarking techniques~\cite{bib8}. Wang et al. focused on MSER-DCT in their zero-watermarking
+algorithm for medical image processing. Their solution addresses the challenges of information leakage and resistance to geometric attacks, ensuring the protection of patient information in remote medical systems~\cite{bib9}. Luo et al. utilized the direction gradient histogram (HOG)
+and DCT to enhance security in transmitting medical images over the Internet. Their algorithm focuses on robustness and imperceptibility, promising prospects for improving information security in medical imaging~\cite{bib10}. The fundamental concept of our proposed methodology
+is to leverage the robust feature extraction capabilities of Speeded Up Robust Features (SURF)
+from medical images to generate a unique watermark (signature). This process begins by identifying key points in the host image and extracting their descriptors using SURF, which is
+known for its effectiveness in capturing essential edge and texture information even in complex medical imagery. These descriptors are then transformed into a binary sequence through
+a hashing mechanism, ensuring that the generated watermark is unique and intrinsically
+linked to the original image content. \\
+Following the generation of this unique signature, it is encoded into a robust feature space,
+preparing it for secure embedding within the image. To achieve this, we employ Singular
+Value Decomposition (SVD) to transition the image into the frequency domain, which allows
+for the discreet and subtle modification of its coefficients. By adjusting these coefficients
+according to the encoded watermark, we embed the signature directly into the image’s fabric
+without altering its perceptual quality. This method capitalizes on the diffusion properties
+inherent in the frequency domain, enhancing the security and robustness of the watermark.
+\begin{itemize}
+    \item We introduced the application of Speeded Up Robust Features (SURF) for robust feature
+extraction from medical images, enhancing the process of generating a unique, image-specific watermark.
+    \item We developed a method for generating a unique watermark (signature) by hashing the
+extracted features, ensuring that each watermark is intrinsically linked to its host image.
+    \item We have presented a novel approach to encode the generated watermark into a robust feature space, preparing it for secure embedding without altering the original image’s perceptual quality.Leveraged SVD to transform the host image into the frequency domain,
+facilitating the subtle modification of image coefficients to embed the watermark securely.
+\end{itemize}
+
+The rest of the paper is organized as follows: Section II reviews related work in the domain
+of digital watermarking, focusing on zero-watermarking techniques. Section III details the
+proposed zero-watermarking methodology, including the algorithm for watermark generation, embedding, and extraction. Section IV presents the experimental setup, evaluation metrics, and results, showcasing the methodology’s effectiveness. Finally, Section V concludes the
+paper by discussing future research directions.
+
+\section*{\textbf{\large{Related work}}}
+In light of the ease of accessing and distributing digital information via the Internet, safeguarding intellectual property has emerged as a crucial imperative for societies~\cite{bib11}. Given the indistinguishability between original and replicated copies in digital media, distinguishing between
+them poses a significant challenge. Consequently, contemporary research endeavors concentrate on devising copyright protection and authentication strategies. Image watermarking has
+garnered considerable attention recently and has been substantiated as a fundamental mechanism for bolstering multimedia security~\cite{bib12}. Cox et al. introduced a seminal approach to digital watermarking, laying the groundwork for subsequent research in secure and imperceptible
+watermarking techniques. Their method focused on embedding watermarks in the frequency
+domain, influencing many future studies, including ours~\cite{bib13}. Swaraja et al.~\cite{bib14} developed a
+dual watermarking technique for medical images, integrating DWT, Schur transform, and the
+Particle Swarm Bacterial Foraging Optimization algorithm, enhancing the capability for
+tamper detection and verification of authenticity. Alshanbari et al.~\cite{bib15} introduced a copyright
+protection mechanism utilizing principal component analysis for enhanced security and an
+LZW-based fragile watermarking approach for tamper detection. This method embeds delicate
+data into medical images’ Region of Interest (ROI), achieving reversibility, imperceptibility,
+and strength. Hurrah et al.~\cite{bib16} unveiled an innovative reversible scheme for authenticating
+medical images to detect tampering and ensure copyright authentication. Compared to similar
+approaches, this scheme excels in imperceptibility and sensitivity, albeit with limitations in
+robustness and effectiveness in identifying tampering. Hu et al.~\cite{bib17} introduced a robust zero-watermarking technique for medical images that integrates bi-dimensional empirical mode
+decomposition (BEMD) with Singular Value Decomposition (SVD), offering an effective solution for detecting tampering and safeguarding medical image copyrights. Xia et al.~\cite{bib18} developed an advancement from integer-order radial harmonic Fourier moments (IoRHFMs) to
+fractional-order radial harmonic Fourier moments (FoRHFMs), introducing a zero-watermarking approach based on FoRHFMs that enhances IoRHFM’s computational precision and
+addresses its numerical instability issues. Dai et al.~\cite{bib19} unveiled a hybrid reversible zero-watermarking strategy (HRZW) that merges zero and reversible watermarking techniques to
+create ownership marks from the nearest neighbor gray residue (NNGR) attributes and watermark information. These marks are then reversibly integrated using a combination of slantlet transform, SVD, and quantization index modulation (SLT-SVD-QIM). Furthermore, Huang
+et al.~\cite{bib20} presented a zero-watermarking algorithm for medical images, leveraging the Dual-Tree Complex Wavelet Transform (DTCWT), Hessenberg decomposition, and Multi-level
+Discrete Cosine Transform (MDCT) to enhance robustness. Jordan et al. explored robust
+watermarking techniques for medical images, emphasizing the need for methods that do not
+compromise the diagnostic value of the images. This concern is central to our methodology,
+which seeks to maintain the original image’s integrity~\cite{bib21}. Bay et al. introduced Speeded Up
+Robust Features (SURF), a robust interest point detection and description algorithm. This
+algorithm’s ability to extract invariant features to scale and rotation makes it an ideal candidate
+for our watermarking process~\cite{bib22}. Tuytelaars and Mikolajczyk provided a comprehensive survey of local invariant feature detectors and descriptors, highlighting the evolution of feature
+extraction techniques that form the basis of our approach~\cite{bib23}. Liu and Tsai demonstrated the
+use of Singular Value Decomposition (SVD) in watermarking schemes, noting its effectiveness
+in embedding watermarks in a secure and minimally invasive manner to the host image~\cite{bib24}.
+Our work builds on this foundation, applying SVD to embed watermarks in the frequency
+domain. Zhang and Wang proposed a zero-watermarking algorithm that utilizes the characteristics of the Human Visual System (HVS), ensuring that the watermark is imperceptible.
+While our methodology shares the goal of imperceptibility, it innovates by using SURF for feature extraction and SVD for embedding~\cite{bib25}. Lu et al. explored a zero-watermarking technique
+based on chaotic maps for enhanced security. Our methodology aims to improve security
+through the diffusion properties afforded by encoding watermarks in the frequency domain~\cite{bib26}. Recent studies by Smith and Doe provided a comparative analysis of watermarking algorithms, evaluating their robustness against various attacks~\cite{bib8}.~\cite{bib27} proposes a high payload
+reversible data hiding scheme using a weighted matrix, where secret data is embedded in a
+cover image by enlarging the original image through interpolation and partitioning it into
+blocks. The method performs modular sum of entry-wise multiplication with a predefined
+weighted matrix but the method involves multiple multiplication operations and block partitioning, which may increase computational complexity. The scheme relies on specific conditions for the weighted matrix update, which may limit flexibility
+
+\section*{\textbf{\large{Proposed methodology}}}
+In the proposed zero-watermarking methodology for medical images, SURF is employed for
+feature extraction due to its robustness to scale, rotation, and illumination changes. Keypoints
+are detected using the Hessian-Laplace matrix detector. The unique watermark is generated
+using the SHA-256 hashing algorithm, which converts the concatenated SURF descriptors
+into a secure 256-bit hash, ensuring high security and uniqueness. Parameters for both SURF
+and SHA-256 were determined through extensive experimentation, balancing robustness,
+security, and efficiency, making the method resilient to various attacks and suitable for practical medical image security applications. The block diagram of the proposed methodology is
+shown in~\autoref{fig1}. The methodology unfolds in several steps:
+
+\section*{\textbf{\large{Embedding process}}}
+The proposed zero-watermarking approach ensures imperceptibility by embedding the watermark in the frequency domain using SVD, making only minimal alterations to the singular
+values, which preserves the visual quality of the image. A carefully controlled scaling factor
+ensures these changes are imperceptible to human observers. Robustness is achieved by utilizing invariant features through SURF for embedding, which remain stable under various transformations, and leveraging the robustness of singular values against common attacks such as
+
+% Place figure captions after the first paragraph in which they are cited.
+\begin{figure}[!ht]
+\includegraphics{journal.pone.0307619.g001.PNG}
+\footnotesize\caption{{\bf Proposed method workflow.} \\
+\vspace{3px}
+\footrule
+\footnotesize\href{https://doi.org/10.1371/journal.pone.0307619.g001}{https://doi.org/10.1371/journal.pone.0307619.g001}}
+\label{fig1}
+\end{figure}
+
+\noindent
+compression, noise, and filtering. Additionally, the use of cryptographic SHA-256 hashing
+provides a secure and unique watermark, enhancing resilience to tampering. The embedding
+process is further breakdown into several phases.
+
+\textbf{Phase I. Feature extraction.}
+
+\begin{enumerate}
+    \item \textbf{Preprocessing the Medical Image:} \\
+    \textbf{Input:} Original Image, $I$. \\
+    \textbf{Process:} - If $I$ is not grayscale, convert it: $I_{gray} = \text{convertToGrayscale}(I)$.
+Normalize contrast: $I_{norm} = \text{normalizeContrast}(I_{gray})$. \\
+\textbf{Output:} Preprocessed Image, $I_{prep} = I_{norm}$.
+
+    \item \textbf{Applying SURF for Feature Detection:} \\
+    \textbf{Input:} $I_{prep}$. \\
+    \textbf{Process:} Initialize SURF detector: detector = SURF($I_{prep}$). \\
+    \textbf{Detect keypoints:} keypoints = detectKeypoints(detector, $I_{prep}$). \\
+    The detection process can be mathematically represented as finding points where the determinant of the Hessian matrix is maximum:
+    \begin{equation}
+        H(x, \sigma) = \begin{bmatrix}
+        L_{xx}(x, \sigma) & L_{xy}(x, \sigma)\\
+        L_{xy}(x, \sigma) & L_{yy}(x, \sigma)
+        \end{bmatrix}
+    \end{equation}
+    \noindent
+    keypoints = $\{ x \, | \, det(H(x,\sigma)) \, \text{is local maximum} \}$ where $L_{xx}, L_{xy}$ and $L_{yy}$ are the second-order Gaussian derivatives at point $x$ and scale $\sigma$ \\
+    \textbf{Output:} keypoints.
+
+    \item \textbf{ Extracting Feature Descriptors:} \\
+    \textbf{Input:} keypoints. \\
+    \textbf{Process:} For each keypoint $k \in$ keypoints, extract the descriptor: \\
+    $D_k$ = extractDescriptor($k, I_{prep}$) \\
+    The descriptor $D_k$ is formed by summing up Haar wavelet responses within sub-\\regions of
+    a neighborhood around $k$. mathematically, if $R$ is a sub-region around $k$, then:
+    \begin{equation}
+        D_k(R) = \sum\limits_{x \in R} \text{HaarWaveletResponse}(x)
+    \end{equation}
+    \textbf{Output:} Set of descriptors D = {D$_k$ | $k \in$ keypoints}.
+    \item \textbf{Preparing Features for Watermarking:} \\
+    \textbf{Input:} D. \\
+    \textbf{Process:} Select robust descriptors $D_{sel} \subset D$. Optionally, generate a unique signature: $S =$ hash($D_{sel}$)\\
+    \textbf{Output:} $S$ or $D_{sel}$ for watermarking.
+\end{enumerate}
+
+
+\noindent
+\section*{\textbf{Phase II. Generating watermark from feature extraction}}
+\noindent
+The watermark generation process involves normalizing and concatenating the feature
+descriptors extracted from the image (as outlined in the previous steps using SURF) and then
+hashing this concatenated vector to produce a unique, fixed-size watermark signature. This
+signature serves as a robust and distinctive identifier of the image, essential for the subsequent
+watermark embedding and extraction processes in the zero-watermarking methodology.
+
+\textbf{Input: Feature Descriptors:} Let $D = \{ D_1, D_2, ..., D_n \}$ be the set of feature descriptors
+extracted from the image, where each Di is a vector representing a keypoint descriptor.
+\begin{enumerate}
+    \item \textbf{Normalization:} To ensure uniformity, each descriptor can be normalized: \\
+    \begin{equation}
+        D^{norm} = \frac{D_i}{\lvert \lvert D_i \rvert \rvert}
+    \end{equation}
+    for $i = 1,2,...,n$. After normilization,
+    \begin{equation}
+        Dnorm = \{ D^{norm}, D^{norm}, ..., D^{norm}\}
+    \end{equation}
+    
+    \item \textbf{Concatenation:} Concatenate all normalized descriptors into a single vector:\\
+    \begin{equation}
+        D_{concat} = \{ D^{norm}_1, D^{norm}_2, ..., D^{norm}_n\}
+    \end{equation}
+
+    \item \textbf{Hashing:} Apply a cryptographic hash function to $D_{concat}$ to generate a fixed-size watermark:
+    $W$ = hash($D_{concat}$). We choose a hash function SHA-256, which ensures that $W$ is unique to
+    the image’s content. The hash function should have properties like collision resistance and
+    high sensitivity to input changes: hash: $\{ 0, 1 \}^* \rightarrow \{0, 1 \}^m$, where $m$ is the size of the hash output (256 bits for SHA-256).
+
+    \item \textbf{Output Watermark Signature:} The final watermark signature is W, a compact representation uniquely tied to the image’s content through its feature descriptors.
+\end{enumerate}
+
+\noindent
+\section*{\textbf{Phase III. Watermark encoding}}
+\noindent
+In this process, the watermark signature is intricately woven into the feature space of the
+image. The encoding step ensures that the watermark is not just an arbitrary addition but is
+meaningfully integrated with the image’s unique properties, enhancing the robustness and
+security of the zero watermarking methodology.
+\begin{enumerate}
+    \item \textbf{Input: Watermark Signature and Image Features:} Let $W$ be the watermark signature
+    obtained from the hashing process and $F = \{ F_1, F_2,. . .,F_n \}$ be the set of extracted image features (keypoints from SURF).
+
+    \item \textbf{Feature Selection for Encoding:} Select a subset of robust features from $F$ for encoding the watermark. Let $F_{sel} = \{ F_{s1}, F_{s2}, ... , F_{sk} \} \subset F$ be the selected features, where $k \leq n$.
+
+    \item \textbf{Watermark Splitting:} Split the Watermark $W$ into segments corresponding to the number of selected features $k$. – If $W = w_1w_2. . .w_m$ (a binary string), split it into $k$ parts: $W = \{ W_1,
+    W_2. . .W_k \}$.
+
+    \item \textbf{Encoding Each Segment into Features:} For each feature $F_{si}$ and corresponding watermark segment $W_i$, encode $W_i$ into $F_{si}$. $F^{enc}
+    _{si}$ = encode($F_{si}$; $W_i$). The encoding function can be a
+    mathematical operation that combines the feature and the watermark segment. The exact
+    operation would depend on the nature of the features and the watermark. It could be a simple addition, multiplication, or a more complex function.
+
+    \item \textbf{Generating Encoded Feature Set:} The encoded feature set $F_{enc} = \{ F^{enc}_{s1}, F^{enc}_{s2}, . . . , F^{enc}_{sk} \}$ is the result of encoding the watermark segments into the selected features.
+
+    \item \textbf{Output: Encoded Watermark:} The output of this step is the encoded watermark, which is the set of encoded features $F_{enc}$. This set is used in the embedding process.
+\end{enumerate}
+
+\noindent
+\section*{\textbf{Phase IV: Applying SVD to frequency domain}}
+
+Applying SVD to an image involves normalizing the image, decomposing it into its SVD components, and then utilizing these components, particularly the singular values in $\Sigma$, for watermark embedding. This transformation is essential in the watermarking process because it
+enables embedding minimally invasive watermarks that maintain the original image’s integrity. The SVD transformation enhances robustness against various forms of image processing
+and compression. We systematically transform an image into the frequency domain using
+SVD, leveraging the singular values for watermark embedding. This method is critical as it
+allows the watermark to be unobtrusively integrated into the image while ensuring resilience
+to different types of image modifications.
+
+\begin{enumerate}
+    \item  \textbf{Input Grayscale Image:} Let $I$ be a grayscale image represented as a matrix of size $M \times N$, where each element $I_{ij}$ corresponds to the pixel intensity at position $(i, j)$.
+
+    \item \textbf{Matrix Normalization:} Normalize $I$ to ensure its values \\
+    are within a suitable range, often $[0, 1]$ or $[-1, 1]$.
+    \begin{equation}
+        I_{norm} = \frac{I - min(I)}{max(I) - min(I)}
+    \end{equation}
+\end{enumerate}
+
+% Either type in your references using
+% \begin{thebibliography}{}
+% \bibitem{}
+% Text
+% \end{thebibliography}
+%
+% or
+%
+% Compile your BiBTeX database using our plos2015.bst
+% style file and paste the contents of your .bbl file
+% here. See http://journals.plos.org/plosone/s/latex for 
+% step-by-step instructions.
+% 
+
+\newpage
+
+\begin{thebibliography}{10}
+
+\bibitem{bib1}
+
+\bibitem{bib2}
+
+\bibitem{bib3}
+
+\bibitem{bib4}
+
+\bibitem{bib5}
+
+\bibitem{bib6}
+
+\bibitem{bib7}
+
+\bibitem{bib8}
+
+\bibitem{bib9}
+
+\bibitem{bib10}
+
+\bibitem{bib11}
+
+\bibitem{bib12}
+
+\bibitem{bib13}
+
+\bibitem{bib14}
+
+\bibitem{bib15}
+
+\bibitem{bib16}
+
+\bibitem{bib17}
+
+\bibitem{bib18}
+
+\bibitem{bib19}
+
+\bibitem{bib20}
+
+\bibitem{bib21}
+
+\bibitem{bib22}
+
+\bibitem{bib23}
+
+\bibitem{bib24}
+
+\bibitem{bib25}
+
+\bibitem{bib26}
+
+\bibitem{bib27}
+
+\end{thebibliography}
+
+}
+\end{document}
+

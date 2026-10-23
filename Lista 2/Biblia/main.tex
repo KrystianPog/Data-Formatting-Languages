@@ -1,0 +1,373 @@
+% Do wykonania zadania skorzystałem z:
+% https://github.com/barrucadu/bible/blob/master/STYLE.md
+
+
+\documentclass[a4paper,10pt]{memoir}
+\usepackage{lipsum}
+\usepackage{multicol}
+\usepackage{fixltx2e}
+\usepackage{xspace}
+\usepackage[usenames,dvipsnames,svgnames,table]{xcolor}
+\usepackage{lettrine}
+\usepackage{flushend}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage[object=vectorian]{pgfornament}
+\usepackage[left=3.5cm,right=3.5cm,top=4cm,bottom=2cm]{geometry}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\rightmark}
+\fancyhead[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\newcommand{\framesize}{\textwidth}
+\setlength{\headwidth}{\textwidth}
+\setlength{\columnseprule}{0pt}
+\setlength{\columnsep}{10pt}
+\setlength{\parindent}{8pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{2pt}
+\setheadfoot{\baselineskip}{2\baselineskip}
+\setheaderspaces{*}{12pt}{*}
+\clubpenalty10000
+\widowpenalty10000
+
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage[british]{babel}
+
+\newlength{\versespacing}
+\setlength{\versespacing}{.16667em plus .08333em}
+\newcommand{\versespace}{\hspace{\versespacing}}
+\frenchspacing
+
+\newcommand{\sectionstyle}{\raggedright\bfseries\emph\itshape}
+\setsecheadstyle{\sectionstyle}
+\setbeforesecskip{0ex}
+\setaftersecskip{0.1ex}
+
+\newcommand{\subsectionstyle}{\raggedright\bfseries\emph\itshape\normalsize}
+\setsubsecheadstyle{\subsectionstyle}
+\setbeforesubsecskip{0ex}
+\setaftersubsecskip{0.1ex}
+
+\makeatletter
+\newcommand\versenumcolor{black}
+\newcommand\chapnumcolor{black}
+\newlength{\biblechapskip}
+  \setlength{\biblechapskip}{1em plus .33em minus .2em}
+\newcounter{biblechapter}
+\newcounter{bibleverse}[biblechapter]
+\renewcommand\chaptername{Book}
+\newcommand{\biblebook}[1]{%
+  \setcounter{biblechapter}{0}
+  \gdef\currbook{#1}
+  \chapter*{#1}
+  \addcontentsline{toc}{chapter}{#1}}
+\newcount\biblechap@svdopt
+\newenvironment{biblechapter}[1][\thebiblechapter]
+  {\biblechap@svdopt=#1
+  \setcounter{page}{1090}
+  \ifnum\c@biblechapter=\biblechap@svdopt\else
+    \advance\biblechap@svdopt by -1\fi
+  \setcounter{biblechapter}{\the\biblechap@svdopt}
+  \stepcounter{biblechapter}
+  \setbeforesecskip{1ex}\setbeforesubsecskip{1ex}
+  \lettrine[lines=2,lhang=0.35,findent=0pt,nindent=0pt,loversize=0.25]{\lettrinefont\color{\chapnumcolor}\,\thebiblechapter\,}{}\ignorespaces}
+  {\par\vspace{\onelineskip}\setbeforesecskip{0ex}\setbeforesubsecskip{0ex}}
+\newcommand{\@showversenum}{%
+  \ifnum\c@bibleverse=1\else{\color{\versenumcolor}\textbf{\textsuperscript{\thebibleverse}}}\fi%
+  \markboth{{\scshape\currbook} \thebiblechapter-3}{{\scshape\currbook} \thebiblechapter-3}%
+  \ignorespaces}
+\renewcommand{\verse}{\stepcounter{bibleverse}\@showversenum}
+\newcommand{\verseWithHeading}[1]{%
+  \stepcounter{bibleverse}%
+  \ifnum\c@bibleverse=1{}\else\fi\@showversenum}
+\newcommand{\verseWithSubheading}[1]{%
+  \stepcounter{bibleverse}%
+  \ifnum\c@bibleverse=1{\subsectionstyle#1\newline}\else\subsection*{#1}\fi\@showversenum}
+\makeatother
+
+\newcommand{\startornaments}{\AddToShipoutPictureBG{%
+  \checkoddpage%
+  \ifoddpage%
+   \AtPageUpperRight{\put(-60,-35){\pgfornament[width=1.75cm,symmetry=h,color=black]{195}}}%
+   \AtPageLowerRight{\put(-60,35){\pgfornament[width=1.75cm,symmetry=v,color=black]{194}}}%
+ \else%
+   \AtPageUpperLeft{\put(10,-35){\pgfornament[width=1.75cm,symmetry=h,color=black]{194}}}%
+   \AtPageLowerLeft{\put(10,35){\pgfornament[width=1.75cm,symmetry=v,color=black]{195}}}
+ \fi}}
+
+\newcommand{\stopornaments}{\ClearShipoutPictureBG}
+
+\renewcommand{\printparttitle}[1]{%
+  \thispagestyle{empty}%
+  \addcontentsline{toc}{part}{#1}%
+  \vspace*{\fill}%
+  \begin{tikzpicture}[transform shape,every node/.style={inner sep=0pt}]%
+    \node[minimum size=\framesize](vecbox){};%
+  \node[inner sep=6pt, color=black] (text) at (vecbox.center){%
+    \HUGE \textsc{#1}};%
+  \node[anchor=north, color=Goldenrod] (base) at (text.south){%
+    \pgfornament[width=0.5*\framesize]{88}};%
+  \end{tikzpicture}%
+  \vspace*{\fill}}
+
+\makechapterstyle{dash-embiggened}{%
+  \chapterstyle{default}
+  \setlength{\beforechapskip}{-6\onelineskip}
+  \renewcommand*{\printchaptername}{}
+  \renewcommand*{\chapternamenum}{}
+  \renewcommand*{\chapnumfont}{\normalfont\Huge}
+  \settoheight{\midchapskip}{\chapnumfont 1}
+  \renewcommand*{\printchapternum}{\centering \chapnumfont
+    \rule[0.5\midchapskip]{1em}{0.4pt} \thechapte\
+    \rule[0.5\midchapskip]{1em}{0.4pt}}
+  \renewcommand*{\afterchapternum}{\par\nobreak\vskip 2\onelineskip}
+  \renewcommand*{\printchapternonum}{\centering
+                 \vphantom{\chapnumfont 1}\afterchapternum}
+  \renewcommand*{\chaptitlefont}{\bfseries\HUGE\scshape}
+  \renewcommand*{\printchaptertitle}[1]{\raggedright \chaptitlefont ##1}
+  \setlength{\afterchapskip}{2.5\onelineskip}}
+
+\chapterstyle{dash-embiggened}
+
+\usepackage[para, multiple, perpage, bottom]{footmisc}
+
+\renewcommand{\thefootnote}{\Alph{footnote}}
+
+\makeatletter
+\long\def\@makefntext#1{%
+  \parindent 1em\noindent\hb@xt@ 0.6em{\hss\@makefnmark}#1%
+}
+\makeatother
+
+\renewcommand{\footnoterule}{%
+  \kern -3pt
+  \hrule width \textwidth height 0.5pt
+  \kern 2pt
+}
+
+\begin{document}
+
+\biblebook{{\fontfamily{ptm}\selectfont REVELATION}}
+\thispagestyle{empty}
+
+\begin{multicols}{2}
+
+\section*{PROLOGUE}
+
+{\fontfamily{ptm}\selectfont
+\begin{biblechapter}
+\verse The revelation of\footnote{\textbf{1:1} Or Revelation of, or A revelation of} Jesus Christ that God gave him to show his servants what must soon take place. He made it known by sending his angel to his servant John,
+\verse who testified to the word of God and to the testimony\footnote{\textbf{1:2} Or witness} of Jesus 
+Christ, whatever he saw.\footnote{\textbf{1:2} Or as many as he saw}
+\verse Blessed is the one who reads aloud the words of this prophecy, and blessed are those who hear the words of this prophecy and keep\footnote{\textbf{1:3} Or follow, or obey} what is written in it, because the time is near. \par
+\verse John: To the seven churches in Asia. Grace and peace to you from the one who is, who was, and who is to come, and from\footnote{\textbf{1:4} Other mss add God} the seven spirits\footnote{\textbf{1:4} Or the sevenfold Spirit} before his throne,
+\verse  and from Jesus Christ, the faithful witness, the firstborn from the dead and the ruler of the kings of the earth. \par
+To him who loves us and has set us free\footnote{\textbf{1:5} Other mss read has washed us} from our sins by his blood,
+\verse and made us a kingdom, \footnote{\textbf{1:6} Other mss read kings and}priests \footnote{\textbf{1:6} Or
+made us into (or to be) a kingdom of priests; Ex\textsubscript{19:6}}to his God and Father — to him be glory and dominion forever and ever. Amen. \par
+\verse \hspace{2px} \textbf{Look, he is coming with the clouds,} \par
+\hspace{7px} \textbf{and every eye will see him,} \par
+\hspace{7px} \textbf{even those who pierced him.} \par
+\hspace{7px} \textbf{And all the tribes\footnote{\textbf{1:7} Or peoples} of the earth}\footnote{\textbf{1:7} Gn\textsubscript{12:3; 28:14}; Zch\textsubscript{14:17}} \par
+\hspace{7px} \textbf{will mourn over him.}\footnote{\textbf{1:7} Or will wail because 
+of him}\footnote{\textbf{1:7} Dn\textsubscript{7:13}; Zch\textsubscript{12:10}} \par
+\hspace{7px} So it is to be. Amen. \\
+
+\verse “I am the Alpha and the Omega,” says the 
+Lord God, “the one who is, who was, and who 
+is to come, the Almighty.” \\
+
+\subsection*{JOHN’S VISION OF THE RISEN LORD}
+\noindent \verse  I, John, your brother and partner in the af-fliction, kingdom, and endurance that are in 
+Jesus, was on the island called Patmos because 
+of the word of God and the testimony of Jesus.
+\verse  I was in the Spirit\footnote{\textbf{1:10} Or in spirit; lit I became in the Spirit} on the Lord’s day, and I heard a loud voice behind me like a trumpet
+\verse saying, “Write on a scroll\footnote{\textbf{1:11} Or book} what you see and send it to the seven churches: Ephesus, Smyr-na, Pergamum, Thyatira, Sardis, Philadelphia, and Laodicea.” 
+
+\columnbreak
+
+\verse Then I turned to see whose voice it was 
+that spoke to me. When I turned I saw seven 
+golden lampstands, 
+\verse and among the lamp-stands was one like the Son of Man,\footnote{\textbf{1:13} Or like a son of man} dressed in 
+a robe and with a golden sash wrapped around 
+his chest. 
+\verse The hair of his head was white as 
+wool — white as snow — and his eyes like a 
+fiery flame. 
+\verse His feet were like fine bronze as 
+it is fired in a furnace, and his voice like the 
+sound of cascading\footnote{\textbf{1:15} Lit many}
+ waters. 
+\verse He had seven 
+stars in his right hand; a sharp double-edged 
+sword came from his mouth, and his face was 
+shining like the sun at full strength. \par
+\verse When I saw him, I fell at his feet like a dead 
+man. He laid his right hand on me and said, 
+“Don’t be afraid. I am the First and the Last, 
+\verse and the Living One. I was dead, but look — I 
+am alive forever and ever, and I hold the keys 
+of death and Hades. 
+\verse Therefore write what 
+you have seen, what is, and what will take 
+place after this. 
+\verse The mystery of the seven 
+stars you saw in my right hand and of the sev-en golden lampstands is this: The seven stars 
+are the angels\footnote{\textbf{1:20} Or messengers } of the seven churches, and the 
+seven lampstands\footnote{\textbf{1:20} Other mss add that you saw} are the seven churches. \\
+\section*{THE LETTERS TO THE SEVEN CHURCHES}
+\end{biblechapter}
+\subsection*{THE LETTER TO EPHESUS}
+\begin{biblechapter}
+\verse “Write to the angel\footnote{\textbf{2:1} Or messenger, also in vv.8,12,18 } of the church in Ephe-sus: Thus says the one who holds the seven 
+stars in his right hand and who walks among 
+the seven golden lampstands:
+\verse I know your 
+works, your labor, and your endurance, and 
+that you cannot tolerate evil people. You have 
+tested those who call themselves apostles and 
+are not, and you have found them to be liars. 
+\verse I know that you have persevered and endured 
+hardships for the sake of my name, and have 
+not grown weary. 
+\verse But I have this against you: 
+You have abandoned the love you had at first. 
+\verse Remember then how far you have fallen; 
+repent, and do the works you did at first. Oth-erwise, I will come to you\footnote{\textbf{2:5} Other 
+mss add quickly} and remove your 
+
+\columnbreak 
+
+\noindent lampstand from its place, unless you repent. 
+\verse Yet you do have this: You hate the practices 
+of the Nicolaitans, which I also hate. \par
+\verse “Let anyone who has ears to hear listen 
+to what the Spirit says to the churches. To 
+the one who conquers, I will give the right 
+to eat from the tree of life, which is in\footnote{\textbf{2:7} Other mss read in the midst of} the 
+paradise of God. \\
+
+\subsection*{THE LETTER TO SMYRNA}
+
+\noindent \verse “Write to the angel of the church in Smyrna: 
+Thus says the First and the Last, the one who 
+was dead and came to life: 
+\verse I know your\footnote{\textbf{2:9} Other mss add works and} af-fliction and poverty, but you are rich. I know 
+the slander of those who say they are Jews and 
+are not, but are a synagogue of Satan. 
+\verse Don’t 
+be afraid of what you are about to suffer. Look, 
+the devil is about to throw some of you into 
+prison to test you, and you will experience 
+affliction for ten days. Be faithful to the point 
+of death, and I will give you the crown\footnote{\textbf{2:10} Or wreath} of life. \par
+\verse “Let anyone who has ears to hear listen 
+to what the Spirit says to the churches. The 
+one who conquers will never be harmed by 
+the second death. \\
+
+\subsection*{THE LETTER TO PERGAMUM}
+
+\noindent \verse “Write to the angel of the church in Perga-mum: Thus says the one who has the sharp, 
+double-edged sword:
+\verse I know\footnote{\textbf{2:13} Other mss add your works and } where you live
+— where Satan’s throne is. Yet you are holding 
+on to my name and did not deny your faith in 
+me,\footnote{\textbf{2:13} Or deny my faith} even in the days of Antipas, my faithful 
+witness who was put to death among you, 
+where Satan lives. 
+\verse But I have a few things 
+against you. You have some there who hold 
+to the teaching of Balaam, who taught Balak 
+to place a stumbling block\footnote{\textbf{2:14} Or to place a trap} in front of the Is-raelites: to eat meat sacrificed to idols and to 
+commit sexual immorality. 
+\verse In the same way, 
+you also have those who hold to the teaching 
+of the Nicolaitans.\footnote{\textbf{2:15} Other mss add which I hate} 
+\verse So repent! Otherwise, I 
+will come to you quickly and fight against 
+them with the sword of my mouth. \par
+\verse “Let anyone who has ears to hear listen to 
+what the Spirit says to the churches. To the one 
+who conquers, I will give some of the hidden 
+manna.\footnote{\textbf{2:17} Other mss add to eat } I will also give him a white stone, and 
+on the stone a new name is inscribed that no 
+one knows except the one who receives it.
+
+\columnbreak
+
+\subsection*{THE LETTER TO THYATIRA}
+
+\noindent \verse “Write to the angel of the church in Thyatira: 
+Thus says the Son of God, the one whose eyes 
+are like a fiery flame and whose feet are like 
+fine bronze: 
+\verse I know your works — your love, 
+faithfulness,\footnote{\textbf{2:19} Or faith }
+ service, and endurance. I know 
+that your last works are greater than the first. 
+\verse But I have this against you: You tolerate the 
+woman Jezebel, who calls herself a prophetess 
+and teaches and deceives my servants to commit 
+sexual immorality and to eat meat sacrificed to 
+idols. 
+\verse I gave her time to repent, but she does not 
+want to repent of her sexual immorality.
+\verse Look, 
+I will throw her into a sickbed and those who 
+commit adultery with her into great affliction. 
+Unless they repent of her\footnote{\textbf{2:22} Other mss read their}
+works, 
+\verse I will strike 
+her children dead.\footnote{\textbf{2:23} Or with a plague} Then all the churches will 
+know that I am the one who examines minds 
+and hearts, and I will give to each of you ac-cording to your works. 
+\verse I say to the rest of 
+you in Thyatira, who do not hold this teaching, 
+who haven’t known “the so-called secrets\footnote{\textbf{2:24} Or the secret things} of 
+Satan” — as they say — I am not putting any 
+other burden on you. 
+\verse Only hold on to what 
+you have until I come. 
+\verse The one who conquers 
+and who keeps my works to the end: I will give 
+him authority over the nations— \par
+\verse \vspace{2px} \textbf{and he will rule\footnote{\textbf{2:27} Or shepherd} them} \par
+\hspace{22px} \textbf{with an iron scepter;} \par
+ \hspace{10px} \textbf{he will shatter them like pottery}\footnote{\textbf{2:27} Ps\textsubscript{2:9}}— \\
+\verse just as I have received this from my Father. 
+I will also give him the morning star. \par
+\verse “Let anyone who has ears to hear listen to 
+what the Spirit says to the churches.
+\end{biblechapter}
+
+\subsection*{THE LETTER TO SARDIS}
+
+\begin{biblechapter}
+“Write to the angel\footnote{\textbf{3:1} Or messenger, also in vv. \textsubscript{7,14}} of the church in Sar-dis: Thus says the one who has the seven 
+spirits of God and the seven stars: I know your 
+works; you have a reputation\footnote{\textbf{3:1} Or have a name} for being alive, 
+but you are dead.
+\verse Be alert and strengthen\footnote{\textbf{3:2} Other mss read guard}
+what remains, which is about to die,\footnote{\textbf{3:2} Or strengthen who remain, who are about to die} for I have 
+not found your works complete before my God. 
+\verse Remember, then, what you have received 
+and heard; keep it, and repent. If you are not 
+alert, I will come\footnote{\textbf{3:3} Other mss add upon you} like a thief, and you have no 
+idea at what hour I will come upon you. 
+\verse But 
+you have a few people\footnote{\textbf{3:4} Lit few names} in Sardis who have 
+not defiled\footnote{\textbf{3:4} Or soiled} their clothes, and they will walk 
+with me in white, because they are worthy.
+\end{biblechapter}
+}
+\end{multicols}
+\end{document}

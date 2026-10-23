@@ -1,0 +1,80 @@
+% Do wykonania zadania skorzystałem z:
+% https://www.overleaf.com/latex/templates/a-customised-curve-cv/mvmbhkwsnmwv
+
+\documentclass[a4paper,skipsamekey,30pt,english]{curve}
+
+\PassOptionsToPackage{style=ieee,sorting=ydnt,uniquename=init,defernumbers=true}{biblatex}
+
+\usepackage{settings}
+
+\usepackage[T1]{fontenc}
+\usepackage[p,osf,swashQ]{cochineal}
+\usepackage{cabin}
+\usepackage[varqu,varl,scale=0.9]{zi4}
+
+\definecolor{SwishLineColour}{HTML}{05668D}
+\definecolor{MarkerColour}{HTML}{0000CC}
+
+\prefixmarker{$\bullet$}
+
+\includecomment{fullonly}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\leftheader{%
+  {\LARGE\bfseries\sffamily Krystian Pogorzelski}
+
+  \makefield{\faEnvelope[regular]}{\href{mailto:krystian.pogorzelski@poczta.onet.pl}{\texttt{krystian.pogorzelski@poczta.onet.pl}}}
+  \makefield{\faPhone}{{\texttt{508 877 773}}}
+
+  %% Next line
+  \makefield{\faLinkedin}
+  {\href{https://www.linkedin.com/in/krystian-pogorzelski-46340a313/}{\texttt{Krystian Pogorzelski}}}
+  \makefield{\faGithub}{\url{https://github.com/KrystianPog}}
+
+  %% Next line
+  \makefield{\faMapMarker}{{\texttt{Wrocław, Polska}}}
+}
+
+\rightheader{~}
+\begin{fullonly}
+\photo[r]{photo}
+\photoscale{0.15}
+\end{fullonly}
+
+\title{CV}
+
+\begin{document}
+\makeheaders[c]
+
+\vspace{10px}
+
+\makerubric{about}
+
+\vspace{10px}
+
+\makerubric{education}
+
+\vspace{10px}
+
+\makerubric{skills}
+
+\vspace{10px}
+
+\makerubric{misc}
+
+\vspace{10px}
+
+\makerubric{hobby}
+
+\vspace*{\fill}
+\footnotesize{Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do
+realizacji procesu rekrutacji zgodnie z ustawą z dnia $10$ maja $2018$ roku o ochronie danych
+osobowych (Dz. Ustaw z $2018$, poz. $1000$) oraz zgodnie z Rozporządzeniem Parlamentu
+Europejskiego i Rady (UE) $2016$/$679$ z dnia $27$ kwietnia $2016$ r. w sprawie ochrony osób fizycznych w
+związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych
+oraz uchylenia dyrektywy $95$/$46$/WE (RODO).}
+
+\end{document}
